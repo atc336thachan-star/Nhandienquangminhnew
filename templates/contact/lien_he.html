@@ -1,0 +1,101 @@
+{% extends "base/base.html" %}
+{% block content %}
+{% load static %}
+{% comment %}Form liên hệ — giữ nguyên giao diện mockup{% endcomment %}
+<!-- page=contact -->
+  <section class="hero">
+    <div class="hero-pattern"></div><div class="hero-glow"></div>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-badge"><i class="fas fa-phone-alt"></i> Liên Hệ</div>
+        <h1 class="hero-title">Liên Hệ <em>Với Chúng Tôi</em></h1>
+        <div class="hero-divider"></div>
+        <p class="hero-sub">Chúng tôi luôn sẵn sàng lắng nghe và hỗ trợ bạn trong mọi vấn đề về sở hữu trí tuệ.</p>
+        <div class="breadcrumb"><a href="{% url 'trang_chu' %}">Trang Chủ</a><span>/</span><span class="cur">Liên Hệ</span></div>
+      </div>
+    </div>
+  </section>
+  <div class="layout full">
+    <main style="max-width:1200px;margin:0 auto;width:100%">
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-card-head"><i class="fas fa-landmark"></i><h3>Trụ Sở Chính</h3></div>
+          <div class="contact-card-body">
+            <div class="c-row"><i class="fas fa-map-marker-alt"></i><span>A1 lô 18 Khu đô thị Định Công, P. Phương Liệt, TP. Hà Nội</span></div>
+            <div class="c-row"><i class="fas fa-phone-alt"></i><span><a href="tel:+84904229218">+84 904 229 218</a></span></div>
+            <div class="c-row"><i class="fas fa-envelope"></i><span><a href="mailto:info@quangminh.com.vn">info@quangminh.com.vn</a></span></div>
+            <div class="c-row"><i class="fas fa-globe"></i><span><a href="https://www.quangminh.com.vn" target="_blank">www.quangminh.com.vn</a></span></div>
+            <div class="c-row"><i class="fas fa-clock"></i><span>Thứ 2 – Thứ 6: 8:00 – 17:30<br>Thứ 7: 8:00 – 12:00</span></div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-head"><i class="fas fa-building"></i><h3>Văn Phòng Giao Dịch</h3></div>
+          <div class="contact-card-body">
+            <div class="c-row"><i class="fas fa-map-marker-alt"></i><span>[Địa chỉ văn phòng giao dịch đầy đủ]</span></div>
+            <div class="c-row"><i class="fas fa-phone-alt"></i><span><a href="tel:+84904229218">+84 904 229 218</a></span></div>
+            <div class="c-row"><i class="fas fa-envelope"></i><span><a href="mailto:info@quangminh.com.vn">info@quangminh.com.vn</a></span></div>
+            <div class="c-row"><i class="fas fa-globe"></i><span><a href="https://www.quangminh.com.vn" target="_blank">www.quangminh.com.vn</a></span></div>
+            <div class="c-row"><i class="fas fa-clock"></i><span>Thứ 2 – Thứ 6: 8:00 – 17:30</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-btn-row">
+        <button class="contact-btn-big phone"><i class="fas fa-phone-alt"></i> +84 904 229 218</button>
+        <button class="contact-btn-big zalo"><i class="fas fa-comment-dots"></i> Nhắn Zalo</button>
+        <button class="contact-btn-big email"><i class="fas fa-envelope"></i> info@quangminh.com.vn</button>
+        <button class="contact-btn-big fb"><i class="fab fa-facebook"></i> Nhắn Facebook</button>
+      </div>
+
+      <div class="contact-form-section">
+        <div class="section-label">Gửi Yêu Cầu</div>
+        <h2 class="section-title">Để Lại Thông Tin Tư Vấn</h2>
+        <form method="POST" class="qm-form">
+          {% csrf_token %}
+          <div class="form-group">
+            <label for="{{ form.ho_ten.id_for_label }}">{{ form.ho_ten.label }}</label>
+            {{ form.ho_ten }}
+          </div>
+          <div class="form-group">
+            <label for="{{ form.dien_thoai.id_for_label }}">{{ form.dien_thoai.label }}</label>
+            {{ form.dien_thoai }}
+          </div>
+          <div class="form-group">
+            <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+            {{ form.email }}
+          </div>
+          <div class="form-group">
+            <label for="{{ form.dich_vu.id_for_label }}">{{ form.dich_vu.label }}</label>
+            {{ form.dich_vu }}
+          </div>
+          <div class="form-group full">
+            <label for="{{ form.noi_dung.id_for_label }}">{{ form.noi_dung.label }}</label>
+            {{ form.noi_dung }}
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn-submit">
+              <i class="fas fa-paper-plane"></i> Gửi Yêu Cầu Ngay
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="section-label">Bản Đồ</div>
+      <div class="section-title" style="margin-bottom:16px">Vị Trí GPS</div>
+      <div class="map-big">
+        <i class="fas fa-map-marked-alt"></i>
+        <p>Google Maps — A1 lô 18 KĐT Định Công, P. Phương Liệt, HN</p>
+        <small>[Dev nhúng iframe Google Maps tại đây]</small>
+      </div>
+      <div class="section-label">Mạng Xã Hội</div>
+      <div class="section-title" style="margin-bottom:16px">Fanpage Facebook</div>
+      <div class="fanpage-big">
+        <i class="fab fa-facebook-square"></i>
+        <p>Quang Minh — Giám Định Sở Hữu Trí Tuệ</p>
+        <small>[Dev nhúng Facebook Page Plugin tại đây]</small>
+      </div>
+    </main>
+  </div>
+
+{% endblock %}
+{% block extra_js %}
+<script>document.querySelectorAll('.nav-menu li').forEach(l=>l.classList.remove('active'));var n=document.getElementById('nav-contact');if(n)n.classList.add('active');</script>
+{% endblock %}

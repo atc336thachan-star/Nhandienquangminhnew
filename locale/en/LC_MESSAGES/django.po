@@ -1,0 +1,30 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Quang Minh\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-05-16 14:40+0700\n"
+"PO-Revision-Date: 2024-05-16 14:40+0700\n"
+"Last-Translator: Antigravity\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Trang Chủ"
+msgstr "Home"
+
+msgid "Công Ty"
+msgstr "Company"
+
+msgid "Ngành Nghề"
+msgstr "Services"
+
+msgid "Tin Tức"
+msgstr "News"
+
+msgid "Liên Hệ"
+msgstr "Contact"
+
+msgid "Tra Cứu SHTT"
+msgstr "IP Search"

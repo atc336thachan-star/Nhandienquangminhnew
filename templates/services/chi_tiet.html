@@ -1,0 +1,51 @@
+{% extends "base/base.html" %}
+{% load static %}
+{% block title %}{{ dv.ten }} — Quang Minh SHTT{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-pattern"></div><div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge"><i class="fas {{ dv.icon }}"></i> Dịch Vụ</div>
+      <h1 class="hero-title">{{ dv.ten }}</h1>
+      <div class="hero-divider"></div>
+      <p class="hero-sub">{{ dv.mo_ta_ngan }}</p>
+      <div class="breadcrumb">
+        <a href="{% url 'trang_chu' %}">Trang Chủ</a><span>/</span>
+        <a href="{% url 'services:danh_sach' %}">Ngành Nghề</a><span>/</span>
+        <span class="cur">{{ dv.ten }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="layout">
+  <main style="color:var(--text-sub);line-height:1.82;font-size:14.5px;font-weight:300">
+    {{ dv.noi_dung|linebreaks }}
+    <div style="margin-top:28px;padding:20px 24px;background:var(--bg-gold-pale);border-left:4px solid var(--gold);border-radius:0 var(--r-lg) var(--r-lg) 0">
+      <p style="font-size:14px;color:var(--navy);font-style:italic">Liên hệ với chúng tôi để được tư vấn chi tiết và báo giá dịch vụ {{ dv.ten|lower }}.</p>
+    </div>
+    <div style="margin-top:20px">
+      <a href="{% url 'contact:lien_he' %}"
+         style="background:var(--gold-grad);color:var(--navy);border:none;padding:11px 26px;border-radius:24px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none;box-shadow:0 4px 14px rgba(213,165,42,.35)">
+        <i class="fas fa-phone-alt"></i> Liên Hệ Tư Vấn Ngay
+      </a>
+    </div>
+  </main>
+  <aside class="sidebar">
+    <div class="sidebar-card">
+      <div class="sidebar-head"><i class="fas fa-list"></i> Các Dịch Vụ</div>
+      <div class="sidebar-body">
+        <ul>{% for s in dich_vu_list %}<li><a href="{{ s.get_absolute_url }}"><i class="fas fa-angle-right"></i> {{ s.ten }}</a></li>{% endfor %}</ul>
+      </div>
+    </div>
+    <div class="sidebar-card">
+      <div class="sidebar-head"><i class="fas fa-phone-alt"></i> Liên Hệ Nhanh</div>
+      <div class="contact-btns">
+        <a href="tel:+84904229218" class="c-btn phone"><i class="fas fa-phone-alt"></i> +84 904 229 218</a>
+        <a href="mailto:info@quangminh.com.vn" class="c-btn email"><i class="fas fa-envelope"></i> info@quangminh.com.vn</a>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+{% block extra_js %}<script>var n=document.getElementById('nav-services');if(n)n.classList.add('active');</script>{% endblock %}

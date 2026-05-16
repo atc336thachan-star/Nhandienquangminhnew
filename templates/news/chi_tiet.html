@@ -1,0 +1,69 @@
+{% extends "base/base.html" %}
+{% load static %}
+{% block title %}{{ bai.tieu_de }} — Quang Minh SHTT{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-pattern"></div><div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <i class="fas fa-circle" style="font-size:6px"></i>
+        {% if bai.danh_muc %}{{ bai.danh_muc.ten }}{% else %}Tin Tức{% endif %}
+      </div>
+      <h1 class="hero-title" style="font-size:clamp(20px,2.5vw,30px)">{{ bai.tieu_de }}</h1>
+      <div class="hero-divider"></div>
+      <div class="breadcrumb">
+        <a href="{% url 'trang_chu' %}">Trang Chủ</a><span>/</span>
+        <a href="{% url 'news:danh_sach' %}">Tin Tức</a><span>/</span>
+        <span class="cur">{{ bai.tieu_de|truncatechars:40 }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="layout">
+  <main>
+    {% if bai.anh_dai_dien %}
+    <div style="border-radius:14px;overflow:hidden;margin-bottom:24px;box-shadow:0 6px 24px rgba(38,58,105,.12)">
+      <img src="{{ bai.anh_dai_dien.url }}" alt="{{ bai.tieu_de }}" style="width:100%;height:320px;object-fit:cover;display:block">
+    </div>
+    {% endif %}
+    <div style="display:flex;flex-wrap:wrap;gap:18px;padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:20px;font-size:12px;color:var(--text-muted)">
+      <span><i class="fas fa-calendar-alt" style="color:var(--gold-dark)"></i> {{ bai.ngay_dang|date:"d/m/Y" }}</span>
+      {% if bai.danh_muc %}<span><i class="fas fa-folder" style="color:var(--gold-dark)"></i> {{ bai.danh_muc.ten }}</span>{% endif %}
+      <span><i class="fas fa-eye" style="color:var(--gold-dark)"></i> {{ bai.luot_xem }} lượt xem</span>
+    </div>
+    <div style="color:var(--text-sub);line-height:1.82;font-size:14.5px;font-weight:300">
+      {{ bai.noi_dung|linebreaks }}
+    </div>
+    <div style="margin-top:24px;padding:16px 20px;background:var(--bg-cream);border-radius:var(--r-lg);display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <span style="font-size:13px;font-weight:600;color:var(--navy)"><i class="fas fa-share-alt"></i> Chia sẻ:</span>
+      <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank"
+         style="padding:6px 15px;border-radius:20px;font-size:12px;font-weight:500;background:#fff;color:var(--navy);border:1px solid var(--border);display:inline-flex;align-items:center;gap:6px;text-decoration:none">
+        <i class="fab fa-facebook-f" style="color:var(--gold-dark)"></i> Facebook
+      </a>
+      <a href="https://zalo.me/share/url?url={{ request.build_absolute_uri|urlencode }}" target="_blank"
+         style="padding:6px 15px;border-radius:20px;font-size:12px;font-weight:500;background:#fff;color:var(--navy);border:1px solid var(--border);display:inline-flex;align-items:center;gap:6px;text-decoration:none">
+        <i class="fas fa-comment-dots" style="color:var(--gold-dark)"></i> Zalo
+      </a>
+    </div>
+  </main>
+  <aside class="sidebar">
+    {% if lien_quan %}
+    <div class="sidebar-card">
+      <div class="sidebar-head"><i class="fas fa-newspaper"></i> Bài Viết Liên Quan</div>
+      <div class="sidebar-body">
+        <ul>{% for b in lien_quan %}<li><a href="{{ b.get_absolute_url }}"><i class="fas fa-angle-right"></i> {{ b.tieu_de|truncatechars:60 }}</a></li>{% endfor %}</ul>
+      </div>
+    </div>
+    {% endif %}
+    <div class="sidebar-card">
+      <div class="sidebar-head"><i class="fas fa-phone-alt"></i> Liên Hệ Nhanh</div>
+      <div class="contact-btns">
+        <a href="tel:+84904229218" class="c-btn phone"><i class="fas fa-phone-alt"></i> +84 904 229 218</a>
+        <a href="mailto:info@quangminh.com.vn" class="c-btn email"><i class="fas fa-envelope"></i> info@quangminh.com.vn</a>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+{% block extra_js %}<script>var n=document.getElementById('nav-news');if(n)n.classList.add('active');</script>{% endblock %}

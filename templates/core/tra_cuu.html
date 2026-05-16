@@ -1,0 +1,71 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Tra cứu thông tin | {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="page-title bg-light py-5">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold">Tra Cứu Thông Tin</h1>
+        <p class="lead text-muted">Tìm kiếm tin tức và dịch vụ Sở Hữu Trí Tuệ</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-8">
+                <form action="{% url 'tra_cuu' %}" method="GET" class="d-flex">
+                    <input type="text" name="q" class="form-control form-control-lg me-2" placeholder="Nhập từ khóa tìm kiếm..." value="{{ query }}">
+                    <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-search"></i> Tìm kiếm</button>
+                </form>
+            </div>
+        </div>
+
+        {% if query %}
+            <h3 class="mb-4">Kết quả tìm kiếm cho: "{{ query }}"</h3>
+            
+            {% if not ket_qua_tin_tuc and not ket_qua_dich_vu %}
+                <div class="alert alert-warning text-center">
+                    Không tìm thấy kết quả nào phù hợp với từ khóa của bạn.
+                </div>
+            {% endif %}
+
+            {% if ket_qua_dich_vu %}
+                <h4 class="mb-3 text-primary border-bottom pb-2">Dịch vụ</h4>
+                <div class="row mb-5">
+                    {% for dv in ket_qua_dich_vu %}
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-body">
+                                <h5 class="card-title"><a href="{% url 'services:chi_tiet' dv.slug %}" class="text-decoration-none">{{ dv.ten }}</a></h5>
+                                <p class="card-text text-muted">{{ dv.mo_ta_ngan }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if ket_qua_tin_tuc %}
+                <h4 class="mb-3 text-primary border-bottom pb-2">Tin tức</h4>
+                <div class="row">
+                    {% for bai in ket_qua_tin_tuc %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            {% if bai.anh_dai_dien %}
+                            <img src="{{ bai.anh_dai_dien.url }}" class="card-img-top" alt="{{ bai.tieu_de }}" style="height: 200px; object-fit: cover;">
+                            {% endif %}
+                            <div class="card-body">
+                                <h5 class="card-title"><a href="{% url 'news:chi_tiet' bai.slug %}" class="text-decoration-none">{{ bai.tieu_de }}</a></h5>
+                                <p class="card-text text-muted small">{{ bai.ngay_dang|date:"d/m/Y" }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
